@@ -23,7 +23,7 @@ const Card = ({weather,location}:{weather:weather,location:string}) => {
                     <div className="hill-3" />
                     <div className="hill-4" />
                     <div className="tree-1">
-                        <svg strokeWidth="0.00064" stroke="#b77873" fill="#b77873" xmlSpace="preserve" viewBox="0 0 64.00 64.00" xmlnsXlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" id="Layer_1" version={1.0}>
+                        <svg strokeWidth="0.00064" stroke="#b77873" fill="#b77873" xmlSpace="preserve" viewBox="0 0 64.00 64.00" xmlnsXlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" id="Layer_1">
                             <g strokeWidth={0} id="SVGRepo_bgCarrier" />
                             <g strokeLinejoin="round" strokeLinecap="round" id="SVGRepo_tracerCarrier" />
                             <g id="SVGRepo_iconCarrier">
@@ -32,7 +32,7 @@ const Card = ({weather,location}:{weather:weather,location:string}) => {
                         </svg>
                     </div>
                     <div className="tree-2">
-                        <svg strokeWidth="0.00064" stroke="#b77873" fill="#b77873" xmlSpace="preserve" viewBox="0 0 64.00 64.00" xmlnsXlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" id="Layer_1" version={1.0}>
+                        <svg strokeWidth="0.00064" stroke="#b77873" fill="#b77873" xmlSpace="preserve" viewBox="0 0 64.00 64.00" xmlnsXlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" id="Layer_1" >
                             <g strokeWidth={0} id="SVGRepo_bgCarrier" />
                             <g strokeLinejoin="round" strokeLinecap="round" id="SVGRepo_tracerCarrier" />
                             <g id="SVGRepo_iconCarrier">
@@ -41,7 +41,7 @@ const Card = ({weather,location}:{weather:weather,location:string}) => {
                         </svg>
                     </div>
                     <div className="tree-3">
-                        <svg version={1.0} id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" viewBox="0 0 64.00 64.00" xmlSpace="preserve" fill="#a16773" stroke="#a16773" strokeWidth="0.00064">
+                        <svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" viewBox="0 0 64.00 64.00" xmlSpace="preserve" fill="#a16773" stroke="#a16773" strokeWidth="0.00064">
                             <g id="SVGRepo_bgCarrier" strokeWidth={0} />
                             <g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round" />
                             <g id="SVGRepo_iconCarrier">
@@ -68,7 +68,7 @@ const Card = ({weather,location}:{weather:weather,location:string}) => {
                         <div className="right-side">
                             <div className="location">
                                 <div>
-                                    <svg version={1.0} id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" width="64px" height="64px" viewBox="0 0 64 64" xmlSpace="preserve" fill="#ffffff" stroke="#ffffff">
+                                    <svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" width="64px" height="64px" viewBox="0 0 64 64" xmlSpace="preserve" fill="#ffffff" stroke="#ffffff">
                                         <g id="SVGRepo_bgCarrier" strokeWidth={0} />
                                         <g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round" />
                                         <g id="SVGRepo_iconCarrier">
@@ -78,8 +78,9 @@ const Card = ({weather,location}:{weather:weather,location:string}) => {
                                     <span>{location}</span>
                                 </div>
                             </div>
-                            <p>{weather?.current.time}</p>
-                            <p className="temperature">{}</p>
+                            <p>{new Date(weather?.current.time).toLocaleTimeString("en-us", {day:"numeric", month:"numeric", year:"numeric", hour:"numeric", minute:"numeric"})}</p>
+                            <p className="temperature">{weather?.current.temperature_2m}</p>
+
                         </div>
                     </div>
                     <div className="forecast">

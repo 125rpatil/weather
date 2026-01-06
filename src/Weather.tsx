@@ -3,7 +3,7 @@ import "./app.css"
 import {useAutocomplete, useLocation, useWeather} from "./hooks.ts";
 import "./displayWeather.tsx"
 import Card from "./displayWeather.tsx"
-import displayWeather from "./displayWeather.tsx";
+//import displayWeather from "./displayWeather.tsx";
 
 
 function Weather() {
@@ -15,7 +15,7 @@ function Weather() {
 
 
     return <>
-    {weather && <Card weather={weather} location={searched} />}
+
             <input className="searchTerm" placeholder={"Searching for shtuff"} value={search}
                    onChange={(e) => setSearch(e.target.value)}/>
             <div className="search">
@@ -35,6 +35,7 @@ function Weather() {
                 }}>Search
                 </button>
             </div>
+        {weather && <Card weather={weather} location={searched} />}
 
 
 
