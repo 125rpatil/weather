@@ -52,14 +52,84 @@ const Card = ({weather,location}:{weather:weather,location:string}) => {
                     <div className="filter" />
                 </section>
                 <section className="content-section">
+                    <details>
+                        <summary>Current</summary>
+                        <p>Feels like: {weather?.current.apparent_temperature}</p>
+                        <p>Interval: {weather?.current.interval}</p>
+                        <p>Is Day: {weather?.current.is_day}</p>
+                        <p>Precipitation: {weather?.current.precipitation}</p>
+                        <p>Humidity: {weather?.current.relative_humidity_2m}</p>
+                        <p>Temperature: {weather?.current.temperature_2m}</p>
+                        <p>Time: {weather?.current.time}</p>
+                        <p>Weather Code: {weather?.current.weather_code}</p>
+                        <p>Wind Direction: {weather?.current.wind_direction_10m}</p>
+                        <p>Wind Gusts: {weather?.current.wind_gusts_10m}</p>
+                        <p>Wind Speed: {weather?.current.wind_speed_10m}</p>
+                    </details>
+                    <details>
+                        <summary>Hourly</summary>
+                        <div className="hourlyContainer">
+                            {weather?.hourly.time.map((_item, index) => (
+                                <details className="hourlyWeather" key={index}>
+                                    <summary>{new Date(weather?.hourly.time[index]).toLocaleTimeString("en-us", {
+                                        hour: "numeric",
+                                        minute: "numeric"
+                                    })}</summary>
+                                    <p>Apparent Temp: {weather.hourly.apparent_temperature[index]}</p>
+                                    <p>Dew Point: {weather.hourly.dew_point_2m[index]}</p>
+                                    <p>Is Day: {weather.hourly.is_day[index]}</p>
+                                    <p>Precipitation: {weather.hourly.precipitation[index]}</p>
+                                    <p>Precipitation Probability: {weather.hourly.precipitation_probability[index]}</p>
+                                    <p>Humidity: {weather.hourly.relative_humidity_2m[index]}</p>
+                                    <p>Temp: {weather.hourly.temperature_2m[index]}</p>
+                                    <p>UV Index: {weather.hourly.uv_index[index]}</p>
+                                    <p>Visibility: {weather.hourly.visibility[index]}</p>
+                                    <p>Weather Code: {weather.hourly.weather_code[index]}</p>
+                                    <p>Wind Dir: {weather.hourly.wind_direction_10m[index]}</p>
+                                    <p>Wind Gusts: {weather.hourly.wind_gusts_10m[index]}</p>
+                                    <p>Wind Speed: {weather.hourly.wind_speed_10m[index]}</p>
+                                </details>
+                            ))}
+                        </div>
+                    </details>
+                    <details>
+                        <summary>Daily</summary>
+                        <div className="dailyContainer">
+                            {weather?.daily.time.map((_item, index) => (
+                                <details className="dailyWeather" key={index}>
+                                    <summary>{new Date(weather?.daily.time[index]).toLocaleTimeString("en-us", {
+                                        day: "numeric",
+                                        month: "numeric",
+                                        year: "numeric",
+                                    })}</summary>
+                                    <p>Apparent Max: {weather.daily.apparent_temperature_max[index]}</p>
+                                    <p>Apparent Min: {weather.daily.apparent_temperature_min[index]}</p>
+                                    <p>Precipitation Hours: {weather.daily.precipitation_hours[index]}</p>
+                                    <p>Precipitation Prob Max: {weather.daily.precipitation_probability_max[index]}</p>
+                                    <p>Precipitation Sum: {weather.daily.precipitation_sum[index]}</p>
+                                    <p>Sunrise: {weather.daily.sunrise[index]}</p>
+                                    <p>Sunset: {weather.daily.sunset[index]}</p>
+                                    <p>Temp Max: {weather.daily.temperature_2m_max[index]}</p>
+                                    <p>Temp Min: {weather.daily.temperature_2m_min[index]}</p>
+                                    <p>UV Index Max: {weather.daily.uv_index_max[index]}</p>
+                                    <p>Weather Code: {weather.daily.weather_code[index]}</p>
+                                    <p>Wind Gusts Max: {weather.daily.wind_gusts_10m_max[index]}</p>
+                                    <p>Wind Speed Max: {weather.daily.wind_speed_10m_max[index]}</p>
+                                </details>
+                            ))}
+                        </div>
+                    </details>
+
                     <div className="weather-info">
                         <div className="left-side">
                             <div className="icon">
-                                <svg stroke="#000000" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                    <g strokeWidth={0} id="SVGRepo_bgCarrier" />
-                                    <g strokeLinejoin="round" strokeLinecap="round" id="SVGRepo_tracerCarrier" />
+                                <svg stroke="#000000" xmlns="http://www.w3.org/2000/svg" fill="none"
+                                     viewBox="0 0 24 24">
+                                    <g strokeWidth={0} id="SVGRepo_bgCarrier"/>
+                                    <g strokeLinejoin="round" strokeLinecap="round" id="SVGRepo_tracerCarrier"/>
                                     <g id="SVGRepo_iconCarrier">
-                                        <path strokeLinecap="round" strokeWidth="1.5" stroke="#ffffff" d="M22 14.3529C22 17.4717 19.4416 20 16.2857 20H11M14.381 9.02721C14.9767 8.81911 15.6178 8.70588 16.2857 8.70588C16.9404 8.70588 17.5693 8.81468 18.1551 9.01498M7.11616 11.6089C6.8475 11.5567 6.56983 11.5294 6.28571 11.5294C3.91878 11.5294 2 13.4256 2 15.7647C2 18.1038 3.91878 20 6.28571 20H7M7.11616 11.6089C6.88706 10.9978 6.7619 10.3369 6.7619 9.64706C6.7619 6.52827 9.32028 4 12.4762 4C15.4159 4 17.8371 6.19371 18.1551 9.01498M7.11616 11.6089C7.68059 11.7184 8.20528 11.9374 8.66667 12.2426M18.1551 9.01498C18.8381 9.24853 19.4623 9.60648 20 10.0614" />
+                                        <path strokeLinecap="round" strokeWidth="1.5" stroke="#ffffff"
+                                              d="M22 14.3529C22 17.4717 19.4416 20 16.2857 20H11M14.381 9.02721C14.9767 8.81911 15.6178 8.70588 16.2857 8.70588C16.9404 8.70588 17.5693 8.81468 18.1551 9.01498M7.11616 11.6089C6.8475 11.5567 6.56983 11.5294 6.28571 11.5294C3.91878 11.5294 2 13.4256 2 15.7647C2 18.1038 3.91878 20 6.28571 20H7M7.11616 11.6089C6.88706 10.9978 6.7619 10.3369 6.7619 9.64706C6.7619 6.52827 9.32028 4 12.4762 4C15.4159 4 17.8371 6.19371 18.1551 9.01498M7.11616 11.6089C7.68059 11.7184 8.20528 11.9374 8.66667 12.2426M18.1551 9.01498C18.8381 9.24853 19.4623 9.60648 20 10.0614"/>
                                     </g>
                                 </svg>
                             </div>
@@ -68,35 +138,28 @@ const Card = ({weather,location}:{weather:weather,location:string}) => {
                         <div className="right-side">
                             <div className="location">
                                 <div>
-                                    <svg id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" width="64px" height="64px" viewBox="0 0 64 64" xmlSpace="preserve" fill="#ffffff" stroke="#ffffff">
-                                        <g id="SVGRepo_bgCarrier" strokeWidth={0} />
-                                        <g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round" />
+                                    <svg id="Layer_1" xmlns="http://www.w3.org/2000/svg"
+                                         xmlnsXlink="http://www.w3.org/1999/xlink" width="64px" height="64px"
+                                         viewBox="0 0 64 64" xmlSpace="preserve" fill="#ffffff" stroke="#ffffff">
+                                        <g id="SVGRepo_bgCarrier" strokeWidth={0}/>
+                                        <g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round"/>
                                         <g id="SVGRepo_iconCarrier">
-                                            <path fill="#ffffff" d="M32,0C18.746,0,8,10.746,8,24c0,5.219,1.711,10.008,4.555,13.93c0.051,0.094,0.059,0.199,0.117,0.289l16,24 C29.414,63.332,30.664,64,32,64s2.586-0.668,3.328-1.781l16-24c0.059-0.09,0.066-0.195,0.117-0.289C54.289,34.008,56,29.219,56,24 C56,10.746,45.254,0,32,0z M32,32c-4.418,0-8-3.582-8-8s3.582-8,8-8s8,3.582,8,8S36.418,32,32,32z" />
+                                            <path fill="#ffffff"
+                                                  d="M32,0C18.746,0,8,10.746,8,24c0,5.219,1.711,10.008,4.555,13.93c0.051,0.094,0.059,0.199,0.117,0.289l16,24 C29.414,63.332,30.664,64,32,64s2.586-0.668,3.328-1.781l16-24c0.059-0.09,0.066-0.195,0.117-0.289C54.289,34.008,56,29.219,56,24 C56,10.746,45.254,0,32,0z M32,32c-4.418,0-8-3.582-8-8s3.582-8,8-8s8,3.582,8,8S36.418,32,32,32z"/>
                                         </g>
                                     </svg>
                                     <span>{location}</span>
                                 </div>
                             </div>
-                            <p>{new Date(weather?.current.time).toLocaleTimeString("en-us", {day:"numeric", month:"numeric", year:"numeric", hour:"numeric", minute:"numeric"})}</p>
+                            <p>{new Date(weather?.current.time).toLocaleTimeString("en-us", {
+                                day: "numeric",
+                                month: "numeric",
+                                year: "numeric",
+                                hour: "numeric",
+                                minute: "numeric"
+                            })}</p>
                             <p className="temperature">{weather?.current.temperature_2m}</p>
 
-                        </div>
-                    </div>
-                    <div className="forecast">
-                        <div>
-                            <p>Tuesday, 5th May</p>
-                            <p>24°C</p>
-                        </div>
-                        <div className="separator" />
-                        <div>
-                            <p>Wednesday, 6th May</p>
-                            <p>26°C</p>
-                        </div>
-                        <div className="separator" />
-                        <div>
-                            <p>Thursday, 7th May</p>
-                            <p>22°C</p>
                         </div>
                     </div>
                 </section>
@@ -107,19 +170,17 @@ const Card = ({weather,location}:{weather:weather,location:string}) => {
 
 const StyledWrapper = styled.div`
     .card {
+        width: min(95vw, 900px);
+        height: min(90vh, 700px);
+        border-radius: 24px;
+        overflow: hidden;
         display: flex;
         flex-direction: column;
-        align-items: center;
-        position: relative;
-        width: 220px;
-        height: 350px;
-        border-radius: 20px;
-        overflow: hidden;
-        box-shadow: 12px 12px 0px rgba(0, 0, 0, 0.1);
         background-color: white;
     }
 
     /* Landscape section */
+
     .landscape-section {
         position: relative;
         width: 100%;
@@ -156,20 +217,20 @@ const StyledWrapper = styled.div`
     }
 
     .sun::after {
-        position: absolute;
+        //position: absolute;
         content: "";
-        width: 118%;
-        height: 118%;
+        width: 75%;
+        height: 75%;
         border-radius: 50%;
         background-color: white;
         opacity: 0.5;
     }
 
     .sun::before {
-        position: absolute;
+        //position: absolute;
         content: "";
-        width: 134%;
-        height: 134%;
+        width: 75%;
+        height: 75%;
         border-radius: 50%;
         background-color: white;
         opacity: 0.1;
@@ -335,6 +396,8 @@ const StyledWrapper = styled.div`
         display: flex;
         flex-direction: column;
         align-items: center;
+        overflow-y: auto;
+        flex:1;
     }
 
     .weather-info {

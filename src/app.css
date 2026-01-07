@@ -1,2 +1,11 @@
 /*import type {weather} from "./hooks.ts";*/
 /*{weather,location}:{weather:weather,location:string}*/
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0f0f14;
+}
